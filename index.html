@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0519">
+  <title>Register your interest | Dubai CommerCity</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="form.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <img class="brand" src="assets/diez-dcc.png" alt="Dubai Integrated Economic Zones and Dubai CommerCity" width="647" height="146">
+    <div class="language-toggle" role="group" aria-label="Language" dir="ltr" hidden>
+      <button type="button" data-language="en" lang="en" aria-pressed="true">English</button><span aria-hidden="true">|</span><button type="button" data-language="ar" lang="ar" aria-pressed="false">العربية</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="form-heading">
+      <div class="form-progress" id="form-progress" role="progressbar" aria-label="Form progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" hidden></div>
+      <h1 id="form-heading">Register your interest</h1>
+      <form id="lead-form" name="dcc-gitex-leads" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+        <p hidden><label>Leave this field empty <input name="bot-field" autocomplete="off"></label></p>
+
+        <div class="field" data-step>
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" placeholder="Your full name" maxlength="120" pattern=".*\S.*" required>
+        </div>
+
+        <div class="field" data-step>
+          <label for="mobile">Mobile</label>
+          <input id="mobile" name="mobile" type="tel" autocomplete="tel" placeholder="+971 50 123 4567" maxlength="35" dir="ltr" required>
+        </div>
+
+        <div class="field" data-step>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="alex@example.com" maxlength="254" dir="ltr" required>
+        </div>
+
+        <div class="field" data-step>
+          <label for="company">Company Name</label>
+          <input id="company" name="company" autocomplete="organization" placeholder="Company name (optional)" maxlength="160">
+        </div>
+
+        <fieldset class="form-step" data-step aria-labelledby="form-heading">
+          <div class="field">
+            <label for="intent">Inquiry</label>
+            <div class="select-wrap">
+              <select id="intent" name="intent" required>
+                <option value="">Choose an inquiry</option>
+                <option data-intent="establish" value="Establish">Establish</option>
+                <option data-intent="fulfill" value="Fulfill">Fulfill</option>
+                <option data-intent="lifestyle" value="Lifestyle">Lifestyle</option>
+                <option data-intent="ecosystem" value="Ecosystem">Ecosystem</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="comment">Comment</label>
+            <textarea id="comment" name="comment" rows="3" maxlength="1000" placeholder="Comment (optional)"></textarea>
+          </div>
+        </fieldset>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="button" id="form-submit" type="submit">Submit</button>
+          <button class="back-button" id="form-back" type="button" hidden>Back</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
