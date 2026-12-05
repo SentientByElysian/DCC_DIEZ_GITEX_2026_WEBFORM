@@ -10,7 +10,7 @@ const copy = {
     labels: ["Full name", "Mobile number", "Email address", "Company name (optional)"],
     placeholders: ["Your full name", "+971 50 123 4567", "alex@example.com", "Company name (optional)"],
     inquiry: "Your Inquiry", comment: "Comment", commentHint: "Comment (optional)",
-    options: ["Choose an inquiry", "Establish", "Fulfill", "Lifestyle", "Ecosystem"],
+    options: ["Choose an inquiry", "Establish my business", "Logistics & fulfilment", "Workspaces & lifestyle", "Partner with the Dubai CommerCity ecosystem"],
     next: "Continue", back: "Back", submit: "Submit", progress: "Form progress", language: "Language",
     errors: ["Enter your name.", "Enter a UAE mobile number such as 050 123 4567, or include your country code.", "Enter an email address like alex@example.com.", "", "Choose an inquiry."],
     thanks: "Thanks, {name}!", received: "We’ve received your inquiry."
@@ -25,8 +25,8 @@ const copy = {
     ],
     labels: ["الاسم الكامل", "رقم الهاتف المتحرك", "البريد الإلكتروني", "اسم الشركة (اختياري)"],
     placeholders: ["اسمك الكامل", "+971 50 123 4567", "alex@example.com", "اسم الشركة (اختياري)"],
-    inquiry: "استفسارك", comment: "تعليق", commentHint: "تعليق (اختياري)",
-    options: ["اختر نوع الاستفسار", "يُرسّخ", "يكمل", "نمط الحياة", "نظام بيئي"],
+    inquiry: "استفسارك", comment: "ملاحظات", commentHint: "ملاحظات (اختياري)",
+    options: ["اختر نوع الاستفسار", "تأسيس عملي التجاري", "الخدمات اللوجستية والإمداد", "مساحات العمل وأسلوب الحياة", "الشراكة مع منظومة دبي كوميرسيتي"],
     next: "متابعة", back: "رجوع", submit: "إرسال", progress: "تقدّم النموذج", language: "اللغة",
     errors: ["أدخل اسمك.", "أدخل رقم هاتف متحرك إماراتيًا مثل 050 123 4567، أو أضف رمز بلدك.", "أدخل عنوان بريد إلكتروني مثل alex@example.com.", "", "اختر نوع الاستفسار."],
     thanks: "شكرًا يا {name}!", received: "لقد استلمنا استفسارك."
@@ -186,7 +186,7 @@ function setupForm(form) {
     progress.setAttribute("aria-label", text.progress);
     progress.setAttribute("aria-valuenow", String(step + 1));
     progress.style.setProperty("--progress", `${(step + 1) * 20}%`);
-    document.title = language === "ar" ? "سجّل اهتمامك | دبي كومرس سيتي" : "Register your interest | Dubai CommerCity";
+    document.title = language === "ar" ? "سجّل اهتمامك | دبي كوميرسيتي" : "Register your interest | Dubai CommerCity";
     if (invalidField) error.textContent = text.errors[step];
   }
 
@@ -365,7 +365,7 @@ function setupConfirmation(heading) {
     language = selected;
     const text = copy[language];
     const genericThanks = language === "ar" ? "شكرًا لك" : "Thank you";
-    document.title = language === "ar" ? "شكرًا لك | دبي كومرس سيتي" : "Thank you | Dubai CommerCity";
+    document.title = language === "ar" ? "شكرًا لك | دبي كوميرسيتي" : "Thank you | Dubai CommerCity";
     heading.textContent = confirmation?.firstName ? personalize(text.thanks, confirmation.firstName) : genericThanks;
     document.querySelector(".confirmation").textContent = text.received;
     // An explicit English selection must survive a reload from an Arabic submission.
